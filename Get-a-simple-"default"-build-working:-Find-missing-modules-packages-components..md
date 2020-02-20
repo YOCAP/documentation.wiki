@@ -1,4 +1,5 @@
-Before getting device specific, try and get the built-in msm8998-userdebug target working
+Before getting device specific, let's try and get the built-in msm8998-userdebug target working.
 
-* Find and add QPerfromance.jar and UxPerformance.jar. A Github file search does the trick. These are Java Framework apps, so try and get one for the corresponding version of Android.
-* 
+When you try the first build, the first error we get is:
+
+> FAILED: ninja: 'out/soong/missing', needed by 'out/soong/msm8998/dex_bootjars_input/QPerformance.jar', missing and no known rule to make it

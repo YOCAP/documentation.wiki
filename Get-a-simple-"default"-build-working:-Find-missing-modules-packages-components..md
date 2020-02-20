@@ -49,7 +49,7 @@ You should end up with the jar and permission xml files for QPerformance and UxP
 dex_import {
     name: "QPerformance",
     owner: "qti",
-    jars: ["QPerformance.jar"],
+    jars: ["system/framework/QPerformance.jar"],
 
 }
 
@@ -62,21 +62,7 @@ prebuilt_etc {
 dex_import {
     name: "UxPerformance",
     owner: "qti",
-    jars: ["UxPerformance.jar"],
-
-}
-
-prebuilt_etc {
-    name: "com.qualcomm.qti.UxPerformance.xml",
-    src: "etc/permissions/com.qualcomm.qti.UxPerformance.xml",
-    sub_dir: "permissions",
-}
- 
-
-dex_import {
-    name: "UxPerformance",
-    owner: "qti",
-    jars: ["UxPerformance.jar"],
+    jars: ["system/framework/UxPerformance.jar"],
 
 }
 

@@ -29,4 +29,60 @@ dex_import {
     jars: ["system/framework/QPerformance.jar"],
 }
 ```
+But when you add a library, you need to give it permission to run, whitelisting it:
 
+```
+prebuilt_etc {
+    name: "com.qualcomm.qti.Performance.xml",
+    src: "etc/permissions/com.qualcomm.qti.Performance.xml",
+    sub_dir: "permissions",
+}
+```
+
+Again search for the above file.
+
+The boost framework also need a UxPerformance.jar. So repeat the above steps for that file.
+
+You should end up with the jar and permission xml files for QPerformance and UxPerformance in your proprietary section of your build tree:
+
+```
+dex_import {
+    name: "QPerformance",
+    owner: "qti",
+    jars: ["QPerformance.jar"],
+
+}
+
+prebuilt_etc {
+    name: "com.qualcomm.qti.Performance.xml",
+    src: "etc/permissions/com.qualcomm.qti.Performance.xml",
+    sub_dir: "permissions",
+}
+
+dex_import {
+    name: "UxPerformance",
+    owner: "qti",
+    jars: ["UxPerformance.jar"],
+
+}
+
+prebuilt_etc {
+    name: "com.qualcomm.qti.UxPerformance.xml",
+    src: "etc/permissions/com.qualcomm.qti.UxPerformance.xml",
+    sub_dir: "permissions",
+}
+ 
+
+dex_import {
+    name: "UxPerformance",
+    owner: "qti",
+    jars: ["UxPerformance.jar"],
+
+}
+
+prebuilt_etc {
+    name: "com.qualcomm.qti.UxPerformance.xml",
+    src: "etc/permissions/com.qualcomm.qti.UxPerformance.xml",
+    sub_dir: "permissions",
+}
+```

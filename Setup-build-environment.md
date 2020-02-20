@@ -11,5 +11,6 @@ Once you have it, copy the toolchin into your build tree:
 Set the SDCLANG_PATH and SDCLANG_PATH_2 environment variables to point to the bin dir of the toolchain:
 
 > export SDCLANG_PATH=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
+
 > export SDCLANG_PATH_2=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
 

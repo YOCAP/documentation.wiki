@@ -10,7 +10,14 @@ Once you have it, copy the toolchin into your build tree:
 
 Set the SDCLANG_PATH and SDCLANG_PATH_2 environment variables to point to the bin dir of the toolchain:
 
-> export SDCLANG_PATH=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
+> $ export SDCLANG_PATH=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
 
-> export SDCLANG_PATH_2=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
+> $ export SDCLANG_PATH_2=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
 
+Import other utilities int your environment with:
+
+> <build_dir>$ . ./build/envsetup.sh
+
+Choose your target device. For now i'm using the built-in msm8998-userdebug
+
+> $ lunch msm8998-userdebug

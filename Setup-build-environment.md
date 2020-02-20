@@ -21,3 +21,5 @@ Import other utilities int your environment with:
 Choose your target device. For now i'm using the built-in msm8998-userdebug
 
 > $ lunch msm8998-userdebug
+
+For convenience put all this in your .profile or similar so it all gets setup on login.

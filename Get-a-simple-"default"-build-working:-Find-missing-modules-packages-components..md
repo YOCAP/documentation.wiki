@@ -4,6 +4,7 @@ When you try the first build, the first error we get is:
 
 ```
 FAILED: ninja: 'out/soong/missing', needed by 'out/soong/msm8998/dex_bootjars_input/QPerformance.jar', missing and no known rule to make it
+```
 
 Let's look through the code to see what's going on:
 

@@ -8,3 +8,8 @@ Once you have it, copy the toolchin into your build tree:
 
 > cp -r ./snapdragon-llvm-8.0.6-linux64/toolchains/llvm-Snapdragon_LLVM_for_Android_8.0/prebuilt/linux-x86_64/ <buid_dir>/prebuilts/clang/host/
 
+Set the SDCLANG_PATH and SDCLANG_PATH_2 environment variables to point to the bin dir of the toolchain:
+
+> export SDCLANG_PATH=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
+> export SDCLANG_PATH_2=<build_dir>/prebuilts/clang/host/linux-x86_64/bin
+

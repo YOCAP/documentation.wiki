@@ -36,3 +36,13 @@ vendor/qcom/opensource/commonsys/bluetooth/BluetoothExt/src/org/codeaurora/bluet
 vendor/qcom/opensource/commonsys/bluetooth/BluetoothExt/src/org/codeaurora/bluetooth/dun/BluetoothDunPermissionActivity.java:                p.mTitle = getString(R.string.bluetooth_dun_request);
 vendor/qcom/opensource/commonsys/bluetooth/BluetoothExt/src/org/codeaurora/bluetooth/dun/BluetoothDunPermissionActivity.java:            String mMessage1 = getString(R.string.bluetooth_dun_acceptance_dialog_text, mRemoteName,
 ```
+
+So here we see that we have HIDL definitions for this interface, but apparently the Java stub library is not being built.
+
+So we generate the build file for that interface and put in the right spot:
+
+```
+hidl-gen -o vendor/qcom/opensource/interfaces/bluetooth_dun/1.0 -L androidbp -r vendor.qti.hardware.bluetooth_dun:vendor/qcom/opensource/interfaces/bluetooth_dun -v vendor.qti.hardware.bluetooth_dun@1.0
+```
+
+And that seems to do the trick.

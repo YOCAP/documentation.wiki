@@ -61,3 +61,9 @@ Next:
 ```
 FAILED: ninja: 'out/target/common/obj/JAVA_LIBRARIES/vendor.qti.hardware.wifi.hostapd-V1.0-java_intermediates/classes-header.jar', needed by 'out/target/common/obj/JAVA_LIBRARIES/wifi-service_intermediates/classes-full-debug.jar', missing and no known rule to make it
 ```
+
+Fixed with:
+
+```
+hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.hostapd@1.0
+```

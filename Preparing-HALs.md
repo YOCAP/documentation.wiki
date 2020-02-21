@@ -50,7 +50,8 @@ $ m hidl-gen
 Then generate the Android.bp for that interface and place it in the right spot. By default this generates the Java stub library as well.
 
 ```
-hidl-gen -o vendor/qcom/opensource/interfaces/bluetooth_dun/1.0 -L androidbp -r vendor.qti.hardware.bluetooth_dun:vendor/qcom/opensource/interfaces/bluetooth_dun -v vendor.qti.hardware.bluetooth_dun@1.0
+$ croot
+$ hidl-gen -L androidbp -r vendor.qti.hardware.bluetooth_dun:vendor/qcom/opensource/interfaces/bluetooth_dun -v vendor.qti.hardware.bluetooth_dun@1.0
 ```
 
 And that seems to do the trick.

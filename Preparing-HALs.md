@@ -75,4 +75,5 @@ We keep going, I'll skip the details now:
 
 ```
 hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.supplicant@2.0
+hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.supplicant@2.1
 ```

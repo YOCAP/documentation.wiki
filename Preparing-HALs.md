@@ -65,5 +65,5 @@ FAILED: ninja: 'out/target/common/obj/JAVA_LIBRARIES/vendor.qti.hardware.wifi.ho
 Fixed with:
 
 ```
-hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.hostapd@1.0
+hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.hostapd@1.1
 ```

@@ -39,7 +39,15 @@ vendor/qcom/opensource/commonsys/bluetooth/BluetoothExt/src/org/codeaurora/bluet
 
 So here we see that we have HIDL definitions for this interface, but apparently the Java stub library is not being built.
 
-So we generate the build file for that interface and put in the right spot:
+So we will need to generate the build file for that interface and put in the right spot.
+
+First build the "hidl-gen" tool:
+
+```
+$ m hidl-gen
+```
+
+Then generate the Android.bp for that interface and place it in the right spot. By default this generates the Java stub library as well.
 
 ```
 hidl-gen -o vendor/qcom/opensource/interfaces/bluetooth_dun/1.0 -L androidbp -r vendor.qti.hardware.bluetooth_dun:vendor/qcom/opensource/interfaces/bluetooth_dun -v vendor.qti.hardware.bluetooth_dun@1.0

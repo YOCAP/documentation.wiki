@@ -78,6 +78,8 @@ hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfa
 hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.supplicant@2.1
 ```
 
+Ah! /device/qcom/common has a script called "vendor_hal_makefile_generator.sh" that generate all these hals for us! So I just ran that.
+
 Now this problem:
 
 ```

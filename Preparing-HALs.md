@@ -77,3 +77,12 @@ We keep going, I'll skip the details now:
 hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.supplicant@2.0
 hidl-gen -L androidbp -r vendor.qti.hardware.wifi:vendor/qcom/opensource/interfaces/wifi -v vendor.qti.hardware.wifi.supplicant@2.1
 ```
+
+Now this problem:
+
+```
+FAILED: ninja: 'out/target/product/msm8998/obj_arm/SHARED_LIBRARIES/vendor.qti.hardware.fm@1.0_intermediates/export_includes', needed by 'out/target/product/msm8998/obj_arm/SHARED_LIBRARIES/libfm-hci_intermediates/import_includes', missing and no known rule to make it
+```
+
+This it seems is related to FM Radio support. The msm8998 chip supports it, but the OnePlus 5T I'm building for doesn't have it enabled (No antenna at the very least), so we don't need this support. That means will remove the relevant projects from the repo manifest, which hopefully will be enough. Just need to figure out what those might be.
+

@@ -18,7 +18,7 @@ frameworks/base/core/java/android/util/BoostFramework.java:    private static fi
 
 So this a proprietary library part of Qualcomm's BoostFramework. We can find this QPerformance.jar in a number of places, easiest is to look on Github. Make sure you find one for your Android version.
 
-Since this our first "customization", I create a <duild_dir>/proprietary where all our own stuff can go.
+Since this our first "customization", I create a <build_dir>/proprietary where all our own stuff can go.
 
 Place QPerformance.jar in <build_dir>/proprietary/system/framework/ and then create an Android.bp file (See Android build reference) and put this in:
 

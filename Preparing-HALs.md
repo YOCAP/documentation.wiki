@@ -8,6 +8,57 @@ $ ./vendor_hal_makefile_generator.sh
 
 Running "make" instead of "m" to build runs the vendor hal generator automatically before calling "m".
 
+First issue:
+
+```
+FAILED: ninja: 'out/target/product/msm8998/obj/SHARED_LIBRARIES/com.qualcomm.qti.ant@1.0_intermediates/export_includes', needed by 'out/target/product/msm8998/obj/SHARED_LIBRARIES/libantradio_intermediates/import_includes', missing and no known rule to make it
+```
+
+Problem: libantradio is opensource, but is looking to build against aclosed source lib for which we do not have the source.
+
+So we will need to find prebuilt versions of both those libraries and include them in our proprietary structure.
+
+```
+cc_prebuilt_library_shared {
+        name: "com.qualcomm.qti.ant@1.0",
+        owner: "qti",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["lib/com.qualcomm.qti.ant@1.0.so"],
+                },
+                android_arm64: {
+                        srcs: ["lib64/com.qualcomm.qti.ant@1.0.so"],
+                },
+        },
+        compile_multilib: "both",
+        prefer: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libantradio",
+        owner: "qti",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["lib/libantradio.so"],
+                },
+                android_arm64: {
+                        srcs: ["lib64/libantradio.so"],
+                },
+        },
+        compile_multilib: "both",
+        prefer: true,
+}
+```
+
+I got those so files from the firmware for my OP5T.
+
+
 Now this problem:
 
 ```

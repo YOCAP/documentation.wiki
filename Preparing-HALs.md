@@ -90,3 +90,5 @@ Next:
 ```
 FAILED: ninja: 'out/target/product/msm8998/obj/SHARED_LIBRARIES/vendor.qti.hardware.capabilityconfigstore@1.0_intermediates/export_includes', needed by 'out/target/product/msm8998/obj/EXECUTABLES/fstman_intermediates/import_includes', missing and no known rule to make it
 ```
+
+So fst manager wants this closed source HAL. We'll need to get the binary versions for both!

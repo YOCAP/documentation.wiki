@@ -58,6 +58,16 @@ cc_prebuilt_library_shared {
 
 I got those so files from the firmware for my OP5T.
 
+Because we are now overriding something provided by CAF, we need to exclude the project from the manifest.
+
+I do this by creating a local manifest (See repo docs) that says this:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remove-project name="platform/external/ant-wireless/ant_native" />
+</manifest>
+```
 
 Now this problem:
 

@@ -41,10 +41,15 @@ export SDCLANG_CONFIG=<path to config file>
 
 Import other utilities int your environment with:
 
-> <build_dir>$ . ./build/envsetup.sh
+```
+$ croot
+$ . ./build/envsetup.sh
+```
 
-Choose your target device. For now i'm using the built-in msm8998-userdebug
+Choose your target device. For now i'm using the built-in msm8998-userdebug:
 
-> $ lunch msm8998-userdebug
+```
+$ lunch msm8998-userdebug
+```
 
 For convenience put all this in your .profile or similar so it all gets setup on login.

@@ -11,4 +11,10 @@ device/qcom/common/common64.mk:PRODUCT_COPY_FILES += $(QCPATH)/commonsys-intf/te
 device/qcom/common/common.mk:PRODUCT_COPY_FILES += $(QCPATH)/commonsys-intf/telephony/build/telephony_product_privapp-permissions-qti.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/telephony_product_privapp-permissions-qti.xml
 ```
 
-But /device/qcom/common/privapp-permissions-qti.xml already defines all of these as well. So for the system partition we're good, but if something goes on the vendor partition we will need this as well. But since it<s not provided ... do we actually have packages on the vendor partition requiring these permissions, or can we just get rid of it?
+But /device/qcom/common/privapp-permissions-qti.xml already defines all of these as well. So for the system partition we're good, but if something goes on the product partition we will need this as well. But since it's not provided ... do we actually have packages on the product partition requiring these permissions, or can we just get rid of it?
+
+It appears we do, for example, the org.codeaurora.dialer package seems to install to the product partition.
+
+So we will find this file and place it where expected.
+
+But QCPATH does not seem to exist or be set. It also appears that this may be deprecated, I see others getting rid of it as well. So we will just re-work that line into something that works for us.

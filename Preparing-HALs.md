@@ -6,7 +6,7 @@ $ cd /device/qcom/common
 $ ./vendor_hal_makefile_generator.sh
 ```
 
-running "make" instead of "m" to build runs the vendor hal generator automatically before calling "m".
+Running "make" instead of "m" to build runs the vendor hal generator automatically before calling "m".
 
 Now this problem:
 

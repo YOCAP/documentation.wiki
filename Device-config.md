@@ -18,3 +18,9 @@ It appears we do, for example, the org.codeaurora.dialer package seems to instal
 So we will find this file and place it where expected.
 
 But QCPATH does not seem to exist or be set. It also appears that this may be deprecated, I see others getting rid of it as well. So we will just re-work that line into something that works for us.
+
+So we find the file on github, place it in device/qcom/common, and edit common.mk and comm64.mk to modify the offending lines as such:
+
+```
+PRODUCT_COPY_FILES += device/qcom/common/telephony_product_privapp-permissions-qti.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/telephony_product_privapp-permissions-qti.xml
+```

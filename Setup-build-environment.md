@@ -12,7 +12,7 @@ cd prebuilts/clang/host/linux-x86/
 cp -r <download dir>/snapdragon-llvm-8.0.6-linux64/toolchains/llvm-Snapdragon_LLVM_for_Android_8.0/prebuilt/linux-x86_64/ ./clang-8.0.6
 ```
 
-create a sdclang.json file that sets your SDLCANG parameters. I placed mine in the root of the build tree:
+create a sdclang.json file that sets your SDCLANG parameters. I placed mine in the root of the build tree:
 
 ```
 croot

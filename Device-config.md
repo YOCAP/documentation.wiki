@@ -24,3 +24,11 @@ So we find the file on github, place it in device/qcom/common, and edit common.m
 ```
 PRODUCT_COPY_FILES += device/qcom/common/telephony_product_privapp-permissions-qti.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/telephony_product_privapp-permissions-qti.xml
 ```
+
+Next:
+
+```
+FAILED: ninja: 'out/target/product/msm8998/obj/SHARED_LIBRARIES/vendor.qti.hardware.capabilityconfigstore@1.0_intermediates/export_includes', needed by 'out/target/product/msm8998/obj/EXECUTABLES/fstman_intermediates/import_includes', missing and no known rule to make it
+```
+
+This is not an actual interface to hardware. It's a fake HAL used to store configuration it seems, like Android's ConfigStore. It's proprietary, so we'll find the relevant files and include them in our proprietary folder/build.

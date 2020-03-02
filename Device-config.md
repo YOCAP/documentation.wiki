@@ -32,3 +32,11 @@ FAILED: ninja: 'out/target/product/msm8998/obj/SHARED_LIBRARIES/vendor.qti.hardw
 ```
 
 This is not an actual interface to hardware. It's a fake HAL used to store configuration it seems, like Android's ConfigStore. It's proprietary, so we'll find the relevant files and include them in our proprietary folder/build.
+
+Then
+
+```
+FAILED: ninja: 'out/target/product/msm8998/obj_arm/SHARED_LIBRARIES/com.qualcomm.qti.bluetooth_audio@1.0_intermediates/export_includes', needed by 'out/target/product/msm8998/obj_arm/EXECUTABLES/android.hardware.audio@2.0-service_intermediates/import_includes', missing and no known rule to make it
+```
+
+Now that android interface is prebuilt in the vndk, so it doesn't actually need the includes, it's just a dependency. SDo we'll just get the bluetooth_audio stuff from the OP5T image.
